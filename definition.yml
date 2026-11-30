@@ -1,7 +1,12 @@
 type: module
 name: map-extensions
-version: 1.0.0
-author: gynt
+version: 1.2.2
+author: gynt & Krarilotus
 display-name: Map Extensions
 dependencies:
-  framework: ^3.0.1
+  framework: ^3.0.8
+  ui: ^1.0.1
+  cffi: ^1.0.0
+tags:
+- maps
+- tools
