@@ -51,6 +51,9 @@ save-state: required   # saves can need this module
 | `optional` | `registerSection(name, callbacks)` or `{required = false, fallback = 'vanilla'}` | Loads; the module's entries are skipped and that part plays like the unmodded game. A later save drops them | "Saves made with this module lose its data without it" |
 | no key | none | Unaffected | None |
 
+- A file that a module redirects at the game's open, such as a map from a
+  plugin folder, is checked while the world is read instead; a missing
+  required module then closes the game with its name.
 - Declare one value. A module that can ever write a required section declares
   `required`, even if some settings make a particular save optional.
 - The value describes the module's contract, not one save. It never refuses a

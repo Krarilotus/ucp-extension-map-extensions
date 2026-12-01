@@ -184,8 +184,8 @@ local function registerReadWriteSavHooks(customMapSectionInfoArray, customSectio
       early = status ~= nil and core.readInteger(status) == 1 and refusal.singlePlayer(gameMode)
       if originalMapSectionInfoArray ~= ptrMapSectionAddressArray then error("argument is not what we expected") end
       local context, path = readContext()
-      if early then
-        local file = probe.openGameSave(path)
+      local file = early and probe.openGameSave(path)
+      if file then
         local readable, bytes = pcall(probe.read, file, decompress)
         local closed = file:close()
         assert(readable, bytes)

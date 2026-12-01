@@ -17,8 +17,10 @@ function M.openGameSave(path)
   end
   -- Use the framework's game-file opener. Native saves can live in Documents
   -- or under the selected game data path, outside the ordinary Lua file root.
+  -- A path that a module redirects at the game's own open, such as a map from
+  -- a plugin folder, does not exist here: nil skips the probe.
   local fd = io.openFileDescriptor(path, 0x8000, 0) -- read only, binary
-  assert(type(fd) == 'number' and fd >= 0 and fd < 0x7fffffff, 'Could not open the selected save')
+  if type(fd) ~= 'number' or fd < 0 or fd >= 0x7fffffff then return nil end
   return {
     read = function(_, size)
       local ffi = modules.cffi:cffi()
